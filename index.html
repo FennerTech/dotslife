@@ -1,0 +1,239 @@
+<!-- -----------------------------------------------
+A Dot's Life
+(c) 2026 ff. Marco Fenner
+[DE]
+Urheberrechtlich geschützt.
+Kopieren erlaubt.
+Verändern nur mit Namensnennung des Autors ;-)
+Danke und Viel Spaß!
+[EN] 
+Copyright protected.
+Copying permitted.
+Modification only with attribution to the author ;-)
+Thanks and have fun!
+------------------------------------------------ -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Dot's Life ZPG</title>
+    <meta name="description" content="A Dot's Life ZPG - Ein autonomes Zero-Player-Game. Beobachte Wesen, wie sie eigenständig eine Welt aufbauen und überleben. | An autonomous Zero-Player-Game. Watch creatures independently build a world and survive.">
+    <meta name="keywords" content="Zero Player Game, ZPG, Browsergame, Simulation, Künstliche Intelligenz, God Game, HTML5 Spiel, Artificial Intelligence, Browser Game, Autonomous">
+    <meta name="author" content="Marco Fenner">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fennertech.github.io/dotslife/">
+    <meta property="og:title" content="A Dot's Life ZPG">
+    <meta property="og:description" content="Ein autonomes Zero-Player-Game. Beobachte Wesen, wie sie eigenständig eine Welt aufbauen. | An autonomous Zero-Player-Game. Watch creatures independently build a world.">
+    <meta property="og:image" content="https://fennertech.github.io/dotslife/screenshot.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://fennertech.github.io/dotslife/">
+    <meta name="twitter:title" content="A Dot's Life ZPG">
+    <meta name="twitter:description" content="Ein autonomes Zero-Player-Game. Beobachte Wesen, wie sie eigenständig eine Welt aufbauen. | An autonomous Zero-Player-Game. Watch creatures independently build a world.">
+    <meta name="twitter:image" content="https://fennertech.github.io/dotslife/screenshot.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script language="JavaScript" src="https://www.besucherzaehler-kostenlos.de/js/counter.js.php?count=1&id=fennertech.github.iodotslife&start=0&design=6"></script>
+
+    <div id="screen-flash"></div>
+
+    <div id="sidebar">
+        <div id="header-area">
+            <div>
+                <h1>A Dot's Life<sup style="font-size: 0.5em; color: #f39c12; margin-left: 4px; vertical-align: super;">ZPG</sup></h1>
+                <h3 class="subtitle">&copy; 2026 <a href="mailto:datenschrauber@gmail.com">Datenschrauber</a> / Marco Fenner</h3>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button id="btn-door" title="Welt betreten/verlassen">🚪🚶</button>
+                <button id="lang-btn">EN</button>
+            </div>
+        </div>
+        
+        <div id="hero-stats">
+            <div class="hero-box">
+                <span class="hero-label" data-i18n="level">Level</span>
+                <span id="level-display" class="hero-value">1</span>
+            </div>
+            <div class="hero-box">
+                <span class="hero-label" data-i18n="points">Punkte</span>
+                <span id="points-display" class="hero-value highlight">0</span>
+            </div>
+        </div>
+        
+        <div id="sidebar-scroll-area">
+            <div id="detailed-stats">
+                <details open class="stat-section">
+                    <summary data-i18n="catTime">Zeit & Leistung</summary>
+                    <div class="details-content">
+                        <div class="stat-row-simple"><span data-i18n="statStart">Spielstart:</span> <span id="stat-start">-</span></div>
+                        <div class="stat-row-simple"><span data-i18n="statActive">Aktive Punkte:</span> <span id="stat-active">0</span></div>
+                        <div class="stat-row-simple"><span data-i18n="statPassive">Passive Punkte:</span> <span id="stat-passive">0</span></div>
+                        <div class="stat-row-simple"><span data-i18n="toNextLevel">Punkte bis Level Up:</span> <span id="points-needed-value" class="highlight">500</span></div>
+                    </div>
+                </details>
+
+                <details open class="stat-section">
+                    <summary data-i18n="catPop">Population</summary>
+                    <div class="details-content">
+                        <div class="stat-row-simple"><span data-i18n="statOldest">Ältestes Wesen:</span> <span id="stat-oldest" style="color: #f39c12;">0s</span></div>
+                        <div class="stat-header">
+                            <span data-i18n="thObj">Objekt</span>
+                            <span data-i18n="thCurr" style="text-align: right;">Aktuell</span>
+                            <span data-i18n="thTot" style="text-align: right;">Gesamt</span>
+                        </div>
+                        <div class="stat-row"><span data-i18n="statCreatures">Wesen</span><span id="c-alive">0</span><span id="t-alive">0</span></div>
+                        <div class="stat-row"><span data-i18n="statZombies">Zombie-Wesen</span><span id="c-zombies" style="color: #2ecc71;">0</span><span id="t-zombies">0</span></div>
+                    </div>
+                </details>
+
+                <details class="stat-section">
+                    <summary data-i18n="catBuild">Gebäude & Orte</summary>
+                    <div class="details-content">
+                        <div class="stat-header">
+                            <span data-i18n="thObj">Objekt</span>
+                            <span data-i18n="thCurr" style="text-align: right;">Aktuell</span>
+                            <span data-i18n="thTot" style="text-align: right;">Gesamt</span>
+                        </div>
+                        <div class="stat-row"><span data-i18n="huts">Unterkünfte</span><span id="c-huts">0</span><span id="t-huts">0</span></div>
+                        <div class="stat-row"><span data-i18n="statBeds">Schlaflager</span><span id="c-beds">0</span><span id="t-beds">0</span></div>
+                        <div class="stat-row"><span data-i18n="statFirepits">Feuerstellen</span><span id="c-firepits">0</span><span id="t-firepits">0</span></div>
+                        <div class="stat-row"><span data-i18n="statWells">Brunnen</span><span id="c-wells">0</span><span id="t-wells">0</span></div>
+                        <div class="stat-row"><span data-i18n="statTotems">Schutztotems</span><span id="c-totems">0</span><span id="t-totems">0</span></div>
+                        <div class="stat-row"><span data-i18n="statTraps">Zombiefallen</span><span id="c-traps">0</span><span id="t-traps">0</span></div>
+                        <div class="stat-row"><span data-i18n="statCauldrons">Zauberkessel</span><span id="c-cauldrons">0</span><span id="t-cauldrons">0</span></div>
+                        <div class="stat-row"><span data-i18n="statWindmills">Windmühlen</span><span id="c-windmills">0</span><span id="t-windmills">0</span></div>
+                        <div class="stat-row"><span data-i18n="statComposts">Komposter</span><span id="c-composts">0</span><span id="t-composts">0</span></div>
+                        <div class="stat-row"><span data-i18n="statStatues">Statuen</span><span id="c-statues">0</span><span id="t-statues">0</span></div>
+                        <div class="stat-row"><span data-i18n="statGraves">Gräber</span><span id="c-graves">0</span><span id="t-graves">0</span></div>
+                    </div>
+                </details>
+
+                <details class="stat-section">
+                    <summary data-i18n="catNature">Natur & Ressourcen</summary>
+                    <div class="details-content">
+                        <div class="stat-header">
+                            <span data-i18n="thObj">Objekt</span>
+                            <span data-i18n="thCurr" style="text-align: right;">Aktuell</span>
+                            <span data-i18n="thTot" style="text-align: right;">Gesamt</span>
+                        </div>
+                        <div class="stat-row"><span data-i18n="statTrees">Bäume</span><span id="c-trees">0</span><span id="t-trees">0</span></div>
+                        <div class="stat-row"><span data-i18n="statBerries">Beerensträucher</span><span id="c-berries">0</span><span id="t-berries">0</span></div>
+                        <div class="stat-row"><span data-i18n="statBoulders">Felsen</span><span id="c-boulders">0</span><span id="t-boulders">0</span></div>
+                        <div class="stat-row"><span data-i18n="statChests">Schatztruhen</span><span id="c-chests">0</span><span id="t-chests">0</span></div>
+                        <div class="stat-row"><span data-i18n="statFood">Nahrung (Äpfel)</span><span id="c-food">0</span><span id="t-food">0</span></div>
+                        <div class="stat-row"><span data-i18n="statGoldApples">Goldene Äpfel</span><span id="c-goldapples">0</span><span id="t-goldapples">0</span></div>
+                        <div class="stat-row"><span data-i18n="statMushrooms">Pilze</span><span id="c-mushrooms">0</span><span id="t-mushrooms">0</span></div>
+                        <div class="stat-row"><span data-i18n="statFlowers">Wildblumen</span><span id="c-flowers">0</span><span id="t-flowers">0</span></div>
+                        <div class="stat-row"><span data-i18n="statPlants">Wachsende Saat</span><span id="c-plants">0</span><span id="t-plants">0</span></div>
+                        <div class="stat-row"><span data-i18n="statWood">Holz (Boden)</span><span id="c-wood">0</span><span id="t-wood">0</span></div>
+                        <div class="stat-row"><span data-i18n="statStone">Stein (Boden)</span><span id="c-stone">0</span><span id="t-stone">0</span></div>
+                        <div class="stat-row"><span data-i18n="statSeed">Saatgut (Boden)</span><span id="c-seed">0</span><span id="t-seed">0</span></div>
+                        <div class="stat-row"><span data-i18n="statWeeds">Unkraut</span><span id="c-weeds">0</span><span id="t-weeds">0</span></div>
+                    </div>
+                </details>
+            </div>
+            
+            <div id="info-text">
+                <i data-i18n="clickHint">Tipp: Drag & Drop zum Verschieben. Doppelklick auf Objekt = Haufen bilden.</i>
+            </div>
+        </div>
+
+        <div id="menu-buttons">
+            <div style="width: 100%; text-align: center; margin-bottom: 12px; font-size: 0.85em; color: #7f8c8d; font-weight: bold;">
+                <span class="BZgesamt"></span> <span data-i18n="playersSince">Spieler seit</span> <span class="BZseit"></span>
+            </div>
+            <button id="btn-reset" class="menu-btn btn-red" data-i18n="btnReset">Zurücksetzen</button>
+            <button id="btn-guide" class="menu-btn" data-i18n="btnGuide">Anleitung</button>
+            <button id="btn-yt" class="menu-btn" data-i18n="btnYt">YouTube</button>
+            <button id="btn-imprint" class="menu-btn" data-i18n="btnImprint">Impressum</button>
+        </div>
+    </div>
+
+    <div id="game-world">
+        <div id="sky-indicator-container">
+            <div id="sky-indicator">☀️</div>
+            <div id="clock-indicator">06:00</div>
+        </div>
+        <div id="tooltip" class="hidden"></div>
+    </div>
+
+    <div id="guide-modal" class="hidden modal-overlay">
+        <div class="modal-scroll-content">
+            <h2 data-i18n="guideTitle">Anleitung: A Dot's Life</h2>
+            <p data-i18n="guideP1">Dies ist ein Zero-Player-Game (ZPG). Die Wesen leben, arbeiten und bauen ihre eigene Welt auf, auch wenn du nicht aktiv spielst.</p>
+            <p data-i18n="guideP2">Als Gott dieser Welt kannst du einfach zuschauen oder aktiv eingreifen:</p>
+            <ul>
+                <li data-i18n="guideLi1"><strong>Drag & Drop:</strong> Verschiebe beliebige Objekte und Wesen mit gedrückter Maustaste.</li>
+                <li data-i18n="guideLi2"><strong>Doppelklick (Wesen):</strong> Heilt das Wesen.</li>
+                <li data-i18n="guideLi3"><strong>Doppelklick (Objekt):</strong> Ordnet alle gleichen Objekte magisch zu einem Haufen an.</li>
+                <li data-i18n="guideLi4"><strong>Klick ins Leere:</strong> Lässt für 1 Punkt einen Apfel spawnen.</li>
+            </ul>
+            <p data-i18n="guideP3">Nachts erwachen gefährliche Zombie-Wesen. Normale Wesen suchen Schutz in Unterkünften. Totems halten Zombies fern und Goldene Äpfel machen immun.</p>
+            <p data-i18n="guideP4"><strong>Tipp:</strong> Nutze das Tür-Symbol oben links, um als kleiner Avatar selbst das Spielfeld zu betreten (Steuerung mit WASD und Aktion mit Leertaste)!</p>
+            <div class="modal-buttons">
+                <button id="btn-close-guide" class="menu-btn" data-i18n="btnClose">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="imprint-modal" class="hidden modal-overlay">
+        <div class="modal-scroll-content">
+            <h3 style="color: var(--color-main); margin-top: 0;">Informationen zu dieser Website / Impressum</h3>
+            <p><strong>Angaben gemäß § 5 TMG</strong></p>
+            <p><strong>Betreiber der Website:</strong><br> Marco Fenner<br> Wiardastraße 19<br> 26603 Aurich<br> Deutschland</p>
+            <p><strong>Kontakt:</strong><br> E-Mail: datenschrauber(at)gmail.com<br> Telefon: +49 1573 004 2105</p>
+            <p>Vielen Dank für den Besuch meiner Website. Wenn Sie Ihnen gefallen hat, würde ich mich über eine kurze Nachricht sehr freuen. 😊</p>
+            <hr>
+            <p><strong>Haftungsausschluss:</strong></p>
+            <p><strong>Haftung für Inhalte</strong><br> Als Diensteanbieter bin ich gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.</p>
+            <p><strong>Haftung für Links</strong><br> Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.</p>
+            <p><strong>Urheberrecht</strong><br> Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.</p>
+            <hr>
+            <p><strong>Datenschutz:</strong></p>
+            <p>Die Nutzung meiner Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf meinen Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben. Ich weise darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+            <p><strong>Besucherzähler von <a href="https://www.besucherzaehler-kostenlos.de" target="_blank" style="color:var(--color-main);">besucherzaehler-kostenlos.de</a></strong><br> Diese Webseite verwendet einen externen Zähler, um die Anzahl der Webseitenaufrufe zu erfassen. Dafür wird ein Java-Script von einer externe Webseite geladen. Der Server von besucherzaehler-kostenlos.de speichert die IP-Adresse des Zugriffs anonymisiert und zeitlich begrenzt in einer LOG-Datei ab. Diese wird regelmäßig unwiderruflich gelöscht.</p>
+            <p>Um die korrekte Funktionsweise des Zählers zu gewährleisten, speichert der Besucherzähler zudem einen sogenannten Session-Cookie auf dem Computer des Besuchers ab. Dieser wird in der Regel vom Browser gelöscht, sobald er geschlossen wird. In diesem Cookie werden keine persönlichen Informationen gespeichert. Er enthält lediglich die Information der aufgerufenen Domain, sowie einen boolschen Tag (true/false), um den Besucher als bereits gezählt zu markieren.</p>
+            <p>Es werden auch darüberhinaus keine persönlichen oder personenbezogenen Daten vom Besucherzähler erhoben. Eine Nachverfolgung oder Zuordnung der Zugriffe ist zu keiner Zeit möglich. Ein besonderer Dank geht an <a href="https://www.stromanbieter.center" style="color:var(--color-main);">www.stromanbieter.center</a>, durch dessen Unterstützung dieser kostenlose Service erst möglich gemacht wird.</p>
+            <hr>
+            <p><strong>Einsehbarkeit des Quellcodes:</strong><br> Der Quellcode dieser Seite ist vollständig für jedermann einsehbar.</p>
+            <p>
+                <span data-i18n="impVisSince">Besucher seit (Datum):</span> <span class="BZseit orange-val"></span><br>
+                <span data-i18n="impVisOnline">Aktuell online:</span> <span class="BZonline orange-val"></span><br>
+                <span data-i18n="impVisToday">Besucher heute:</span> <span class="BZheute orange-val"></span><br>
+                <span data-i18n="impVisYest">Besucher gestern:</span> <span class="BZgestern orange-val"></span><br>
+                <span data-i18n="impVisTotal">Besucher gesamt:</span> <span class="BZgesamt orange-val"></span>
+            </p>
+            <div class="modal-buttons">
+                <button id="btn-close-imprint" class="menu-btn" data-i18n="btnClose">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="offline-toast" class="hidden"></div>
+
+    <div id="reset-modal" class="hidden modal-overlay">
+        <div class="modal-content">
+            <p data-i18n="modalResetText">Möchtest du das Spiel wirklich zurücksetzen? Alle Fortschritte und Statistiken gehen unwiderruflich verloren.</p>
+            <div class="modal-buttons">
+                <button id="btn-reset-yes" class="menu-btn btn-red" data-i18n="modalResetYes">Ja, zurücksetzen</button>
+                <button id="btn-reset-no" class="menu-btn" data-i18n="modalResetNo">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-banner" class="hidden">
+        <p id="cookie-text">DE: Diese Website nutzt ein Cookie für den Besucherzähler und den lokalen Speicher für Spielstände.<br>EN: This website uses a cookie for the visitor counter and local storage for save data.</p>
+        <button id="accept-cookies-btn" style="padding: 8px 16px; cursor: pointer; border-radius: 4px; border: 1px solid #7f8c8d; background-color: #f39c12; color: #fff; font-weight: bold;">Zustimmen / Accept</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
